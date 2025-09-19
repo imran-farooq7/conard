@@ -1,0 +1,36 @@
+"use server";
+
+import prisma from "@/utils/prisma";
+
+export const getFeaturedProducts = async () => {
+  try {
+    const products = await prisma.product.findMany({
+      where: { featured: true },
+    });
+    return {
+      success: true,
+      data: products,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      message: "Failed to fetch featured products",
+    };
+  }
+};
+export const getAllProducts = async () => {
+  try {
+    const products = await prisma.product.findMany();
+    return {
+      success: true,
+      data: products,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      message: "Failed to fetch products",
+    };
+  }
+};
