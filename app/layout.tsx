@@ -24,7 +24,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${poppins.className} antialiased`}>
         <Navbar />
-        <Container>{children}</Container>
+        {children}
       </body>
     </html>
   );
