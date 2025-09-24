@@ -19,9 +19,16 @@ export const getFeaturedProducts = async () => {
     };
   }
 };
-export const getAllProducts = async () => {
+export const getAllProducts = async (search = "") => {
   try {
-    const products = await prisma.product.findMany();
+    const products = await prisma.product.findMany({
+      where: {
+        name: {
+          contains: search,
+          mode: "insensitive",
+        },
+      },
+    });
     return {
       success: true,
       data: products,
