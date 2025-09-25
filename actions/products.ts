@@ -23,10 +23,20 @@ export const getAllProducts = async (search = "") => {
   try {
     const products = await prisma.product.findMany({
       where: {
-        name: {
-          contains: search,
-          mode: "insensitive",
-        },
+        OR: [
+          {
+            name: {
+              contains: search,
+              mode: "insensitive",
+            },
+          },
+          {
+            company: {
+              contains: search,
+              mode: "insensitive",
+            },
+          },
+        ],
       },
     });
     return {
