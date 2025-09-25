@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/utils/prisma";
+import { redirect } from "next/navigation";
 
 export const getFeaturedProducts = async () => {
   try {
@@ -48,6 +49,24 @@ export const getAllProducts = async (search = "") => {
     return {
       success: false,
       message: "Failed to fetch products",
+    };
+  }
+};
+export const getSingleProduct = async (id: number) => {
+  try {
+    const product = await prisma.product.findUnique({
+      where: { id },
+    });
+    if (!product) redirect("/products");
+    return {
+      success: true,
+      data: product,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      message: "Failed to fetch product",
     };
   }
 };
