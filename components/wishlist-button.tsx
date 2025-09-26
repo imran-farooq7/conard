@@ -3,7 +3,13 @@ import { Product } from "@prisma/client";
 import { Heart } from "lucide-react";
 import React, { useState } from "react";
 
-const WishListButton = ({ product }: { product: Product }) => {
+const WishListButton = ({
+  product,
+  isProductDetails,
+}: {
+  product: Product;
+  isProductDetails?: boolean;
+}) => {
   const [wishlist, setWishlist] = useState<Product[]>([]);
   const toggleWishlist = (product: Product) => {
     if (wishlist.includes(product)) {
@@ -14,7 +20,7 @@ const WishListButton = ({ product }: { product: Product }) => {
   };
 
   return (
-    <div className="absolute top-3 right-3">
+    <div className={isProductDetails ? "" : "absolute top-3 right-3"}>
       <button
         onClick={() => toggleWishlist(product)}
         className={`p-2 rounded-full shadow-sm ${

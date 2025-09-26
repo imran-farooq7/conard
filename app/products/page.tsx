@@ -32,7 +32,7 @@ const ProductsPage = async ({
             >
               <div className="relative overflow-hidden">
                 <div className="h-60 w-full relative">
-                  <Link href={`/product/${product.id}`}>
+                  <Link href={`/products/${product.id}`}>
                     <Image
                       src={product.image}
                       alt={product.name}
