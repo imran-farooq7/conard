@@ -6,7 +6,7 @@ import { Search, ShoppingCart, User, Menu, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { navLinks } from "@/utils/links";
+import { adminNavLinks, navLinks } from "@/utils/links";
 import { useRouter } from "next/navigation";
 import {
   SignedIn,
@@ -20,6 +20,9 @@ import {
 export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user } = useUser();
+  const isAdminUser = user?.id === process.env.NEXT_PUBLIC_ADMIN_USER_ID!;
+  console.log(isAdminUser, user?.id, process.env.ADMIN_USER_ID);
   const router = useRouter();
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,30 +44,46 @@ export default function Navbar() {
             {/* Desktop Navigation */}
 
             <div className="hidden md:flex items-center space-x-6">
-              <Link
-                href={"/about"}
-                className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
-              >
-                About
-              </Link>
-              <Link
-                href={"/products"}
-                className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
-              >
-                Products
-              </Link>
-
-              <SignedIn>
-                {navLinks.map((link) => (
+              {isAdminUser ? (
+                <>
+                  {adminNavLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </>
+              ) : (
+                <>
                   <Link
-                    key={link.href}
-                    href={link.href}
+                    href={"/about"}
                     className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
                   >
-                    {link.label}
+                    About
                   </Link>
-                ))}
-              </SignedIn>
+                  <Link
+                    href={"/products"}
+                    className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    Products
+                  </Link>
+
+                  <SignedIn>
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </SignedIn>
+                </>
+              )}
             </div>
           </div>
 
