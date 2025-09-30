@@ -8,12 +8,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { navLinks } from "@/utils/links";
 import { useRouter } from "next/navigation";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  UserButton,
+  useUser,
+} from "@clerk/nextjs";
 
 export default function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const router = useRouter();
-  const isuserLoggedIn = false; // Replace with actual authentication logic
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     if (searchQuery.trim()) {
@@ -26,24 +33,40 @@ export default function Navbar() {
       <div className="container mx-auto px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="text-2xl font-bold text-primary">Conard</div>
-          </Link>
+          <div className="flex space-x-6">
+            <Link href="/" className="flex items-center space-x-2">
+              <div className="text-2xl font-bold text-primary">Conard</div>
+            </Link>
 
-          {/* Desktop Navigation */}
-          {isuserLoggedIn && (
+            {/* Desktop Navigation */}
+
             <div className="hidden md:flex items-center space-x-6">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              <Link
+                href={"/about"}
+                className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                About
+              </Link>
+              <Link
+                href={"/products"}
+                className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+              >
+                Products
+              </Link>
+
+              <SignedIn>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-sm capitalize font-medium text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </SignedIn>
             </div>
-          )}
+          </div>
 
           {/* Search Bar */}
           <div className="hidden lg:flex flex-1 max-w-md mx-8">
@@ -72,9 +95,14 @@ export default function Navbar() {
             </Button> */}
 
             {/* User Account */}
-            <Button variant="ghost" size="icon" className="">
-              <User className="h-5 w-5" />
-            </Button>
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+            <SignedOut>
+              <SignInButton>
+                <User className="h-5 w-5 cursor-pointer" />
+              </SignInButton>
+            </SignedOut>
 
             {/* Shopping Cart */}
             <Button variant="ghost" size="icon" className="relative">
