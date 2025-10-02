@@ -1,4 +1,4 @@
-import { getFeaturedProducts } from "@/actions/products";
+import { getFeaturedProducts } from "@/actions/products.actions";
 import { Star, Heart, ShoppingCart, Eye } from "lucide-react";
 import WishListButton from "./wishlist-button";
 import Image from "next/image";

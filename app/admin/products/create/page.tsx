@@ -1,8 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
-import { useFormStatus } from "react-dom";
-import { createProduct, FormState } from "@/app/actions/product-actions";
+import { createProduct } from "@/actions/products.actions";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -10,12 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
-import { Upload, X, AlertCircle, CheckCircle2 } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { useActionState, useEffect, useRef } from "react";
+import { useFormStatus } from "react-dom";
 
 // Submit button component
 function SubmitButton() {
@@ -75,7 +75,7 @@ export default function CreateProductPage() {
   };
 
   return (
-    <div className="container mx-auto py-6 space-y-6">
+    <div className="container mx-auto px-8 py-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Create Product</h1>
@@ -85,7 +85,6 @@ export default function CreateProductPage() {
         </div>
         <div className="flex items-center gap-2">
           <ResetButton onReset={handleReset} />
-          <SubmitButton />
         </div>
       </div>
 
@@ -229,6 +228,7 @@ export default function CreateProductPage() {
                 )}
               </CardContent>
             </Card>
+            <SubmitButton />
           </form>
         </div>
 

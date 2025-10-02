@@ -12,7 +12,7 @@ import {
   Check,
   ShoppingCart,
 } from "lucide-react";
-import { getSingleProduct } from "@/actions/products";
+import { getSingleProduct } from "@/actions/products.actions";
 import Image from "next/image";
 import Link from "next/link";
 import WishListButton from "@/components/wishlist-button";

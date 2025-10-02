@@ -1,4 +1,4 @@
-import { getAllProducts } from "@/actions/products";
+import { getAllProducts } from "@/actions/products.actions";
 import WishListButton from "@/components/wishlist-button";
 import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
