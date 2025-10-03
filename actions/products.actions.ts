@@ -154,3 +154,22 @@ export async function createProduct(
   }
   redirect("/admin/products");
 }
+export const getAdminProducts = async () => {
+  const user = await currentUser();
+  if (user?.id !== process.env.NEXT_PUBLIC_ADMIN_USER_ID!) redirect("/");
+  try {
+    const products = await prisma.product.findMany({
+      where: { clerkId: user.id },
+    });
+    return {
+      success: true,
+      data: products,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      success: false,
+      message: "Failed to fetch products",
+    };
+  }
+};
