@@ -1,6 +1,7 @@
 "use server";
 
 import prisma from "@/utils/prisma";
+import { uploadImage } from "@/utils/supabase";
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
@@ -133,7 +134,7 @@ export async function createProduct(
       errors,
     };
   }
-
+  const img = await uploadImage(image);
   const product = await prisma.product.create({
     data: {
       name,
@@ -141,19 +142,15 @@ export async function createProduct(
       company,
       price,
       featured,
-      image: "/next.svg", // In a real app, you would upload the image and save the URL
+      image: img, // In a real app, you would upload the image and save the URL
       clerkId: user.id,
     },
   });
-  if (product) {
-    return {
-      success: true,
-      message: "Product created successfully!",
-    };
-  } else {
+  if (!product) {
     return {
       success: false,
       message: "Failed to create product",
     };
   }
+  redirect("/admin/products");
 }
