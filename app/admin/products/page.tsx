@@ -6,9 +6,10 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { getAdminProducts } from "@/actions/products.actions";
+import { deleteProduct, getAdminProducts } from "@/actions/products.actions";
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
+import DeleteButton from "@/components/ui/delete-button";
 
 export default async function ProductsPage() {
   const { data: products } = await getAdminProducts();
@@ -35,7 +36,7 @@ export default async function ProductsPage() {
                 <TableCell>{product.company}</TableCell>
                 <TableCell>${product.price.toFixed(2)}</TableCell>
                 <TableCell>
-                  <Trash2 className="h-4 w-4 text-red-600 ml-5" />
+                  <DeleteButton id={product.id} />
                 </TableCell>
               </TableRow>
             ))}
