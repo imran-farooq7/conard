@@ -6,6 +6,7 @@ import {
 import { SignInButton, useUser } from "@clerk/nextjs";
 import { Favourite, Product } from "@prisma/client";
 import { Heart, Loader2 } from "lucide-react";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -24,6 +25,7 @@ const WishListButton = ({
   };
 
   const [wishlist, setWishlist] = useState<Favourite[]>([]);
+  const pathName = usePathname();
 
   useEffect(() => {
     getFav();
@@ -39,7 +41,7 @@ const WishListButton = ({
   // };
   const handleToggleFavourite = (product: Product) => {
     startTransition(async () => {
-      const res = await addToFavourites(product.id);
+      const res = await addToFavourites(product.id, pathName);
       if (res?.success) {
         toast.success(res.message);
         // Refresh wishlist state after toggling favourite

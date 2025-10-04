@@ -26,11 +26,10 @@ export const getFavouriteId = async (productId: number) => {
     console.log(error);
   }
 };
-export const addToFavourites = async (productId: number) => {
+export const addToFavourites = async (productId: number, pathName: string) => {
   const user = await currentUser();
 
   const favouriteId = await getFavouriteId(productId);
-  console.log(favouriteId, "favouriteId from action");
 
   try {
     if (favouriteId) {
@@ -48,7 +47,7 @@ export const addToFavourites = async (productId: number) => {
         },
       });
     }
-
+    revalidatePath(pathName);
     return {
       success: true,
       message: favouriteId ? "Removed from favourites" : "Added to favourites",
