@@ -1,7 +1,7 @@
 "use server";
 
 import prisma from "@/utils/prisma";
-import { uploadImage } from "@/utils/supabase";
+import { deleteImage, uploadImage } from "@/utils/supabase";
 import { currentUser } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -178,11 +178,12 @@ export const deleteProduct = async (id: number) => {
   const user = await currentUser();
   if (user?.id !== process.env.NEXT_PUBLIC_ADMIN_USER_ID!) redirect("/");
   try {
-    await prisma.product.delete({
+    const product = await prisma.product.delete({
       where: {
         id,
       },
     });
+    await deleteImage(product.image);
     revalidatePath("/admin/products");
     return {
       success: true,

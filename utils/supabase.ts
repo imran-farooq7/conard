@@ -18,4 +18,15 @@ export const uploadImage = async (file: File) => {
   return supabase.storage.from(bucket).getPublicUrl(`images/${imgName}`).data
     .publicUrl;
 };
+export const deleteImage = async (imageUrl: string) => {
+  const imageName = imageUrl.split("/").pop();
+  console.log(imageName, "imageName");
+  if (!imageName) return;
+  const { data, error } = await supabase.storage
+    .from(bucket)
+    .remove([`images/${imageName}`]);
+  if (error) {
+    throw new Error(error.message);
+  }
+};
 export default supabase;
