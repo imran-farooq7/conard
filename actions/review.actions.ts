@@ -33,3 +33,20 @@ export const createReview = async (
     };
   }
 };
+export const getProductReviews = async (id: number) => {
+  try {
+    const reviews = await prisma.review.findMany({
+      where: {
+        productId: id,
+      },
+    });
+    return {
+      data: reviews,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      message: "failed to fetch reviews",
+    };
+  }
+};

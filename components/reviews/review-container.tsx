@@ -3,6 +3,7 @@
 import { LeaveReview } from "./review-input";
 import { ReviewDisplay } from "./review-display";
 import { Review } from "@prisma/client";
+import { getProductReviews } from "@/actions/review.actions";
 
 interface ReviewSectionProps {
   productId: number;
@@ -13,14 +14,15 @@ export async function ReviewSection({
   productId,
   productName,
 }: ReviewSectionProps) {
-  //   const reviewsResult = await getProductReviews(productId);
+  const { data: reviews } = await getProductReviews(productId);
 
   //   const reviews: Review[] = reviewsResult.reviews || [];
 
-  //   const averageRating =
-  //     reviews.length > 0
-  //       ? reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
-  //       : 0;
+  const averageRating =
+    reviews?.length! > 0
+      ? reviews?.reduce((acc, review) => acc + review.rating, 0)! /
+        reviews!.length
+      : 0;
 
   return (
     <section className="py-8">
@@ -30,9 +32,9 @@ export async function ReviewSection({
           <LeaveReview productId={productId} productName={productName} />
         </div>
 
-        {/* <ReviewDisplay
-          reviews={reviews.map((review) => ({
-            ...review,
+        <ReviewDisplay
+          reviews={reviews!.map((review) => ({
+            ...review!,
             date: new Date(review.createdAt).toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
@@ -40,8 +42,8 @@ export async function ReviewSection({
             }),
           }))}
           averageRating={averageRating}
-          totalReviews={reviews.length}
-        /> */}
+          totalReviews={reviews?.length!}
+        />
       </div>
     </section>
   );

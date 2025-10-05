@@ -1,5 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Review } from "@prisma/client";
+import Image from "next/image";
 
 interface ReviewDisplayProps {
   reviews: Review[];
@@ -102,10 +103,17 @@ export function ReviewDisplay({
                 <div className="flex justify-between items-start mb-2">
                   <div>
                     <div className="flex items-center space-x-2 mt-1">
-                      {renderStars(review.rating)}
-                      <span className="text-sm text-gray-500">
-                        by {review.authorName}
-                      </span>
+                      <Image
+                        src={review.authorImageUrl}
+                        width={30}
+                        height={30}
+                        alt={review.authorName}
+                        className="rounded-full"
+                      />
+                      <div className="flex flex-col">
+                        {renderStars(review.rating)}
+                        <p className="text-sm font-bold">{review.authorName}</p>
+                      </div>{" "}
                     </div>
                   </div>
                 </div>
