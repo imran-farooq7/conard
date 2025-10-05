@@ -16,6 +16,7 @@ import { getSingleProduct } from "@/actions/products.actions";
 import Image from "next/image";
 import Link from "next/link";
 import WishListButton from "@/components/wishlist-button";
+import { ReviewSection } from "@/components/reviews/review-container";
 
 export default async function ProductDetails({
   params,
@@ -120,39 +121,8 @@ export default async function ProductDetails({
           </div>
 
           {/* Product Details Tabs */}
-          <div className="mt-32">
-            <Tabs defaultValue="description" className="w-full">
-              <TabsList className="grid w-full grid-cols-2 max-w-md mx-auto">
-                <TabsTrigger value="description">Description</TabsTrigger>
-                <TabsTrigger value="reviews">Reviews 25</TabsTrigger>
-              </TabsList>
-
-              <TabsContent
-                value="description"
-                className="mt-6 p-6 bg-gray-50 rounded-lg"
-              >
-                <div className="prose prose-lg max-w-none">
-                  <p className="text-gray-700 leading-relaxed">
-                    {product.description}
-                  </p>
-                </div>
-              </TabsContent>
-
-              <TabsContent value="reviews" className="mt-6">
-                <div className="bg-white border rounded-lg p-6">
-                  <div className="text-center py-8">
-                    <Star className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                      Customer Reviews
-                    </h3>
-                    <p className="text-gray-600">
-                      Be the first to review this product
-                    </p>
-                    <Button className="mt-4">Write a Review</Button>
-                  </div>
-                </div>
-              </TabsContent>
-            </Tabs>
+          <div className="mt-20">
+            <ReviewSection productId={id} productName={product.name} />
           </div>
         </div>
       </div>
