@@ -1,7 +1,7 @@
 // components/review/leave-review.tsx
 "use client";
 
-import { useState } from "react";
+import { useActionState, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { Button } from "@/components/ui/button";
 
@@ -17,6 +17,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "../ui/input";
 import { useUser } from "@clerk/nextjs";
+import { createReview } from "@/actions/review.actions";
+import { toast } from "sonner";
 
 interface LeaveReviewProps {
   productId: number;
@@ -57,7 +59,7 @@ export function LeaveReview({ productId, productName }: LeaveReviewProps) {
   const { user } = useUser();
 
   const submitReviewWithId = async (
-    prevState: FormState,
+    prevState: { message: string },
     formData: FormData
   ) => {
     const reviewData = {
@@ -68,20 +70,20 @@ export function LeaveReview({ productId, productName }: LeaveReviewProps) {
       authorImageUrl: formData.get("authorImageUrl") as string,
     };
 
-    // const result = await submitReview(productId, reviewData);
+    const result = await createReview(prevState, { ...reviewData, productId });
 
-    // if (result.success) {
-    //   setRating(0);
-    //   setIsOpen(false);
-    // }
+    if (result?.message) {
+      setRating(0);
+      setIsOpen(false);
+      toast.success(result.message);
+    }
 
-    // return result;
+    return result;
   };
 
-  //   const [formState, formAction] = useFormState(submitReviewWithId, {
-  //     success: false,
-  //     error: "",
-  //   });
+  const [formState, formAction] = useActionState(submitReviewWithId, {
+    message: "",
+  });
 
   const handleOpenChange = (open: boolean) => {
     setIsOpen(open);
@@ -109,7 +111,7 @@ export function LeaveReview({ productId, productName }: LeaveReviewProps) {
           </DialogDescription>
         </DialogHeader>
 
-        <form className="space-y-6">
+        <form action={formAction} className="space-y-6">
           {/* Rating Section */}
           <div className="space-y-4">
             <Label htmlFor="rating">Overall Rating *</Label>

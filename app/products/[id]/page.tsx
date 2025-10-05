@@ -122,7 +122,7 @@ export default async function ProductDetails({
 
           {/* Product Details Tabs */}
           <div className="mt-20">
-            <ReviewSection productId={id} productName={product.name} />
+            <ReviewSection productId={Number(id)} productName={product.name} />
           </div>
         </div>
       </div>
