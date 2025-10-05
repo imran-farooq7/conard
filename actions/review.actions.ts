@@ -50,3 +50,26 @@ export const getProductReviews = async (id: number) => {
     };
   }
 };
+export const getProductRating = async (productId: number) => {
+  try {
+    const res = await prisma.review.groupBy({
+      by: ["productId"],
+      _avg: {
+        rating: true,
+      },
+      _count: {
+        rating: true,
+      },
+      where: { productId },
+    });
+    return {
+      rating: res[0]?._avg.rating?.toFixed(1) ?? 0,
+      count: res[0]?._count.rating ?? 0,
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      message: "failed to fetch product rating",
+    };
+  }
+};

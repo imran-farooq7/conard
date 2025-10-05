@@ -17,6 +17,7 @@ import Image from "next/image";
 import Link from "next/link";
 import WishListButton from "@/components/wishlist-button";
 import { ReviewSection } from "@/components/reviews/review-container";
+import { getProductRating } from "@/actions/review.actions";
 
 export default async function ProductDetails({
   params,
@@ -25,6 +26,8 @@ export default async function ProductDetails({
 }) {
   const { id } = await params;
   const { data: product } = await getSingleProduct(Number(id));
+  const { count, rating } = await getProductRating(Number(id));
+
   if (product) {
     return (
       <div className="container mx-auto px-4 py-8 max-w-6xl">
@@ -97,14 +100,16 @@ export default async function ProductDetails({
                     <Star
                       key={i}
                       className={`h-5 w-5 ${
-                        i < 4
+                        i < Number(rating)
                           ? "fill-yellow-400 text-yellow-400"
                           : "text-gray-300"
                       }`}
                     />
                   ))}
                 </div>
-                <span className="text-sm text-gray-600">4.2 25 reviews</span>
+                <span className="text-sm text-gray-600">
+                  {rating} {count} reviews
+                </span>
               </div>
 
               {/* Price */}
