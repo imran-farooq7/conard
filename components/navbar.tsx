@@ -17,12 +17,11 @@ import {
   useUser,
 } from "@clerk/nextjs";
 
-export default function Navbar() {
+export default function Navbar({ cartItems }: { cartItems: number }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user } = useUser();
   const isAdminUser = user?.id === process.env.NEXT_PUBLIC_ADMIN_USER_ID!;
-  console.log(isAdminUser, user?.id, process.env.ADMIN_USER_ID);
   const router = useRouter();
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +29,6 @@ export default function Navbar() {
       router.push(`/products?search=${encodeURIComponent(searchQuery)}`);
     }
   };
-
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-8">
@@ -127,7 +125,7 @@ export default function Navbar() {
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
-                3
+                {cartItems}
               </Badge>
             </Button>
 
