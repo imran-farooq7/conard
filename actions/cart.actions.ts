@@ -99,7 +99,7 @@ const fetchOrCreateCartItem = async (
     });
   }
 };
-const updateCart = async (cart: Cart) => {
+export const updateCart = async (cart: Cart) => {
   const cartItems = await prisma.cartItem.findMany({
     where: {
       cartId: cart.id,
@@ -124,6 +124,7 @@ const updateCart = async (cart: Cart) => {
       numItemsInCart,
       tax,
       shipping,
+      cartTotal,
     },
     include: {
       cartItems: {
