@@ -20,6 +20,9 @@ import { ReviewSection } from "@/components/reviews/review-container";
 import { getProductRating } from "@/actions/review.actions";
 import { auth } from "@clerk/nextjs/server";
 import { SignInButton } from "@clerk/nextjs";
+import { addToCart } from "@/actions/cart.actions";
+import AddToCart from "@/components/add-to-cart";
+import AddToCartBtn from "@/components/add-to-cart";
 
 export default async function ProductDetails({
   params,
@@ -122,19 +125,7 @@ export default async function ProductDetails({
                 </span>
               </div>
             </div>
-            {isAuthenticated ? (
-              <Button size="lg" className="flex-1 text-lg py-3 relative">
-                <ShoppingCart className="h-5 w-5 mr-2" />
-                Add to Cart
-              </Button>
-            ) : (
-              <SignInButton>
-                <Button size="lg" className="flex-1 text-lg py-3 relative">
-                  <ShoppingCart className="h-5 w-5 mr-2" />
-                  Add to Cart
-                </Button>
-              </SignInButton>
-            )}
+            <AddToCartBtn productId={product.id} />
           </div>
 
           {/* Product Details Tabs */}

@@ -125,7 +125,7 @@ export default function Navbar({ cartItems }: { cartItems: number }) {
             <Button variant="ghost" size="icon" className="relative">
               <ShoppingCart className="h-5 w-5" />
               <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
-                {cartItems}
+                {cartItems ?? 0}
               </Badge>
             </Button>
 

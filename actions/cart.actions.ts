@@ -2,6 +2,9 @@
 
 import prisma from "@/utils/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { Cart } from "@prisma/client";
+import { redirect } from "next/navigation";
+import { success } from "zod";
 
 export const fetchCartItems = async () => {
   const { userId } = await auth();
@@ -17,5 +20,140 @@ export const fetchCartItems = async () => {
     return itemsInCart?.numItemsInCart ?? 0;
   } catch (error) {
     console.log(error);
+  }
+};
+const fetchProduct = async (productId: number) => {
+  try {
+    const product = await prisma.product.findFirst({
+      where: {
+        id: productId,
+      },
+    });
+    if (!product) {
+      throw new Error("product does not exist");
+    }
+    return product;
+  } catch (error) {
+    console.log(error);
+  }
+};
+export const fetchOrCreateCart = async (userId: string, error?: boolean) => {
+  let cart = await prisma.cart.findFirst({
+    where: {
+      clerkId: userId,
+    },
+    include: {
+      cartItems: {
+        include: {
+          product: true,
+        },
+      },
+    },
+  });
+  if (!cart && error) {
+    throw new Error("cart not found");
+  }
+  if (!cart) {
+    cart = await prisma.cart.create({
+      data: {
+        clerkId: userId,
+      },
+      include: {
+        cartItems: {
+          include: {
+            product: true,
+          },
+        },
+      },
+    });
+  }
+  return cart;
+};
+const fetchOrCreateCartItem = async (
+  productId: number,
+  cartId: number,
+  amount: number
+) => {
+  const cartItem = await prisma.cartItem.findFirst({
+    where: {
+      productId,
+      cartId,
+    },
+  });
+  if (cartItem) {
+    await prisma.cartItem.update({
+      where: {
+        id: cartItem.id,
+      },
+      data: {
+        amount: cartItem.amount + amount,
+      },
+    });
+  } else {
+    await prisma.cartItem.create({
+      data: {
+        productId,
+        amount,
+        cartId,
+      },
+    });
+  }
+};
+const updateCart = async (cart: Cart) => {
+  const cartItems = await prisma.cartItem.findMany({
+    where: {
+      cartId: cart.id,
+    },
+    include: { product: true },
+  });
+  let numItemsInCart = 0;
+  let cartTotal = 0;
+  for (const item of cartItems) {
+    numItemsInCart += item.amount;
+    cartTotal += item.amount * item.product.price;
+  }
+  const tax = cartTotal * 0.1;
+  const shipping = cartTotal ? cart.shipping : 0;
+  const orderTotal = cartTotal + tax + shipping;
+  const currentCart = await prisma.cart.update({
+    where: {
+      id: cart.id,
+    },
+    data: {
+      orderTotal,
+      numItemsInCart,
+      tax,
+      shipping,
+    },
+    include: {
+      cartItems: {
+        include: {
+          product: true,
+        },
+      },
+    },
+  });
+  return currentCart;
+};
+export const addToCart = async (productId: number) => {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect("/");
+  }
+  try {
+    await fetchProduct(productId);
+    const amount = 1;
+    const cart = await fetchOrCreateCart(userId);
+    await fetchOrCreateCartItem(productId, cart.id, amount);
+    await updateCart(cart);
+    return {
+      success: true,
+      message: "added to the cart",
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      message: "failed to add product to cart",
+    };
   }
 };
