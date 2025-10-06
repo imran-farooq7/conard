@@ -73,3 +73,24 @@ export const getProductRating = async (productId: number) => {
     };
   }
 };
+export const findExistingReview = async (userId: string, productId: number) => {
+  try {
+    const res = await prisma.review.findFirst({
+      where: {
+        clerkId: userId,
+        productId,
+      },
+    });
+    if (res) {
+      return {
+        reviewSubmmited: true,
+      };
+    }
+    return null;
+  } catch (error) {
+    console.log(error);
+    return {
+      message: "failed to find existing review",
+    };
+  }
+};

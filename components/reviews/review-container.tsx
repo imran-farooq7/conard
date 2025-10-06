@@ -3,7 +3,11 @@
 import { LeaveReview } from "./review-input";
 import { ReviewDisplay } from "./review-display";
 import { Review } from "@prisma/client";
-import { getProductReviews } from "@/actions/review.actions";
+import {
+  findExistingReview,
+  getProductReviews,
+} from "@/actions/review.actions";
+import { currentUser } from "@clerk/nextjs/server";
 
 interface ReviewSectionProps {
   productId: number;
@@ -15,6 +19,8 @@ export async function ReviewSection({
   productName,
 }: ReviewSectionProps) {
   const { data: reviews } = await getProductReviews(productId);
+  const user = await currentUser();
+  const isSubmitted = await findExistingReview(user?.id!, productId);
 
   //   const reviews: Review[] = reviewsResult.reviews || [];
 
@@ -23,14 +29,17 @@ export async function ReviewSection({
       ? reviews?.reduce((acc, review) => acc + review.rating, 0)! /
         reviews!.length
       : 0;
-
   return (
     <section className="py-8">
       <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-bold text-gray-900">Customer Reviews</h2>
-          <LeaveReview productId={productId} productName={productName} />
-        </div>
+        {!isSubmitted?.reviewSubmmited && user?.id && (
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-2xl font-bold text-gray-900">
+              Customer Reviews
+            </h2>
+            <LeaveReview productId={productId} productName={productName} />
+          </div>
+        )}
 
         <ReviewDisplay
           reviews={reviews!.map((review) => ({
