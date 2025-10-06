@@ -18,6 +18,8 @@ import Link from "next/link";
 import WishListButton from "@/components/wishlist-button";
 import { ReviewSection } from "@/components/reviews/review-container";
 import { getProductRating } from "@/actions/review.actions";
+import { auth } from "@clerk/nextjs/server";
+import { SignInButton } from "@clerk/nextjs";
 
 export default async function ProductDetails({
   params,
@@ -27,6 +29,7 @@ export default async function ProductDetails({
   const { id } = await params;
   const { data: product } = await getSingleProduct(Number(id));
   const { count, rating } = await getProductRating(Number(id));
+  const { isAuthenticated } = await auth();
 
   if (product) {
     return (
@@ -119,10 +122,19 @@ export default async function ProductDetails({
                 </span>
               </div>
             </div>
-            <Button size="lg" className="flex-1 text-lg py-3 relative">
-              <ShoppingCart className="h-5 w-5 mr-2" />
-              Add to Cart
-            </Button>
+            {isAuthenticated ? (
+              <Button size="lg" className="flex-1 text-lg py-3 relative">
+                <ShoppingCart className="h-5 w-5 mr-2" />
+                Add to Cart
+              </Button>
+            ) : (
+              <SignInButton>
+                <Button size="lg" className="flex-1 text-lg py-3 relative">
+                  <ShoppingCart className="h-5 w-5 mr-2" />
+                  Add to Cart
+                </Button>
+              </SignInButton>
+            )}
           </div>
 
           {/* Product Details Tabs */}
