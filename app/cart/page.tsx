@@ -19,7 +19,7 @@ export default async function CartPage() {
     redirect("/");
   }
   const prevCart = await fetchOrCreateCart(userId);
-  const cart = await updateCart(prevCart);
+  const { currentCart: cart, cartItems } = await updateCart(prevCart);
 
   if (cart.numItemsInCart === 0) {
     return (
@@ -50,7 +50,7 @@ export default async function CartPage() {
               <CardTitle>Cart Items ({cart.cartItems.length})</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
-              {cart.cartItems.map((item) => (
+              {cartItems.map((item) => (
                 <div
                   key={item.id}
                   className="flex items-center gap-4 p-6 border-b last:border-b-0"
@@ -81,12 +81,12 @@ export default async function CartPage() {
 
                   {/* Quantity Controls */}
                   <QuantityUpdateForm
-                    cartItemId={cart.cartItems[0].id}
-                    currentQuantity={cart.cartItems[0].amount}
+                    cartItemId={item.id}
+                    currentQuantity={item.amount}
                   />
 
                   {/* Remove Button */}
-                  <RemoveItemBtn id={cart.cartItems[0].id} />
+                  <RemoveItemBtn id={item.id} />
                 </div>
               ))}
             </CardContent>

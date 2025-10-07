@@ -14,11 +14,13 @@ export function QuantityUpdateForm({
   currentQuantity: number;
 }) {
   const [isPending, startTransition] = useTransition();
-
+  console.log(currentQuantity, "current");
+  console.log(cartItemId, "from cart page to quantity update");
   const handleUpdateCartItem = async (formData: FormData) => {
     startTransition(async () => {
       const newQuantity = parseInt(formData.get("newQuantity") as string);
-      const res = await updateCartItem(newQuantity, cartItemId);
+      const itemId = parseInt(formData.get("itemId") as string);
+      const res = await updateCartItem(newQuantity, itemId);
       toast.message(res?.message);
     });
   };

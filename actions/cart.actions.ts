@@ -106,6 +106,9 @@ export const updateCart = async (cart: Cart) => {
       cartId: cart.id,
     },
     include: { product: true },
+    orderBy: {
+      createdAt: "asc",
+    },
   });
   let numItemsInCart = 0;
   let cartTotal = 0;
@@ -135,7 +138,7 @@ export const updateCart = async (cart: Cart) => {
       },
     },
   });
-  return currentCart;
+  return { currentCart, cartItems };
 };
 export const addToCart = async (productId: number) => {
   const { userId } = await auth();
