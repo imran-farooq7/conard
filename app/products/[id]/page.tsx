@@ -52,9 +52,9 @@ export default async function ProductDetails({
             <Image
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="object-contain w-full h-[500px]"
               width={400}
-              height={400}
+              height={250}
             />
 
             {/* Trust Badges */}

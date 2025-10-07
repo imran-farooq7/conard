@@ -3,6 +3,7 @@
 import prisma from "@/utils/prisma";
 import { auth } from "@clerk/nextjs/server";
 import { Cart } from "@prisma/client";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { success } from "zod";
 
@@ -155,6 +156,28 @@ export const addToCart = async (productId: number) => {
     console.log(error);
     return {
       message: "failed to add product to cart",
+    };
+  }
+};
+export const removeCartItem = async (id: number) => {
+  const { userId } = await auth();
+  try {
+    const cart = await fetchOrCreateCart(userId!, true);
+    await prisma.cartItem.delete({
+      where: {
+        id,
+        cartId: cart.id,
+      },
+    });
+    await updateCart(cart);
+    revalidatePath("/cart");
+    return {
+      message: "item removed from the cart",
+    };
+  } catch (error) {
+    console.log(error);
+    return {
+      message: "failed to remove item from the cart",
     };
   }
 };

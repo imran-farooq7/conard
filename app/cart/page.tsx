@@ -9,6 +9,7 @@ import { redirect } from "next/navigation";
 import { fetchOrCreateCart, updateCart } from "@/actions/cart.actions";
 import Link from "next/link";
 import Image from "next/image";
+import RemoveItemBtn from "@/components/remove-item-btn";
 
 export default async function CartPage() {
   const { isAuthenticated, userId } = await auth();
@@ -18,7 +19,7 @@ export default async function CartPage() {
   }
   const prevCart = await fetchOrCreateCart(userId);
   const cart = await updateCart(prevCart);
-  console.log(cart.cartTotal);
+
   if (cart.numItemsInCart === 0) {
     return (
       <div className="container mx-auto px-4 py-8">
@@ -118,18 +119,7 @@ export default async function CartPage() {
                   </form>
 
                   {/* Remove Button */}
-                  <form action="/cart">
-                    <input type="hidden" name="itemId" value={item.id} />
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      type="submit"
-                      name="action"
-                      value="remove"
-                    >
-                      <Trash2 className="h-4 w-4 text-red-500" />
-                    </Button>
-                  </form>
+                  <RemoveItemBtn id={cart.cartItems[0].id} />
                 </div>
               ))}
             </CardContent>
