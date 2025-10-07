@@ -181,3 +181,26 @@ export const removeCartItem = async (id: number) => {
     };
   }
 };
+export const updateCartItem = async (amount: number, cartItemId: number) => {
+  const { userId } = await auth();
+  if (!userId) {
+    redirect("/");
+  }
+  try {
+    const cart = await fetchOrCreateCart(userId, true);
+    await prisma.cartItem.update({
+      where: {
+        id: cartItemId,
+        cartId: cart.id,
+      },
+      data: {
+        amount,
+      },
+    });
+    await updateCart(cart);
+    revalidatePath("/cart");
+    return { message: "cart updated" };
+  } catch (error) {
+    console.log(error);
+  }
+};

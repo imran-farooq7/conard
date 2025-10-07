@@ -10,6 +10,7 @@ import { fetchOrCreateCart, updateCart } from "@/actions/cart.actions";
 import Link from "next/link";
 import Image from "next/image";
 import RemoveItemBtn from "@/components/remove-item-btn";
+import { QuantityUpdateForm } from "@/components/quantity-update-btn";
 
 export default async function CartPage() {
   const { isAuthenticated, userId } = await auth();
@@ -79,44 +80,10 @@ export default async function CartPage() {
                   </div>
 
                   {/* Quantity Controls */}
-                  <form action="/cart" className="flex items-center gap-2">
-                    <input type="hidden" name="itemId" value={item.id} />
-
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      type="submit"
-                      name="action"
-                      value="update"
-                      disabled={item.amount <= 1}
-                    >
-                      <Minus className="h-4 w-4" />
-                      <input
-                        type="hidden"
-                        name="quantity"
-                        value={item.amount - 1}
-                      />
-                    </Button>
-
-                    <span className="w-16 text-center py-2 border rounded-md">
-                      {item.amount}
-                    </span>
-
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      type="submit"
-                      name="action"
-                      value="update"
-                    >
-                      <Plus className="h-4 w-4" />
-                      <input
-                        type="hidden"
-                        name="quantity"
-                        value={item.amount + 1}
-                      />
-                    </Button>
-                  </form>
+                  <QuantityUpdateForm
+                    cartItemId={cart.cartItems[0].id}
+                    currentQuantity={cart.cartItems[0].amount}
+                  />
 
                   {/* Remove Button */}
                   <RemoveItemBtn id={cart.cartItems[0].id} />
