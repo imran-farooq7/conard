@@ -4,15 +4,25 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import { fetchOrCreateCart } from "./cart.actions";
 import prisma from "@/utils/prisma";
+import { ca } from "zod/v4/locales";
 
 export const createOrder = async () => {
   const user = await currentUser();
   if (!user) {
     redirect("/");
   }
+  let cartId: null | number = null;
+  let orderId: null | number = null;
 
   const cart = await fetchOrCreateCart(user.id, true);
-  await prisma.order.create({
+  cartId = cart.id;
+  await prisma.order.deleteMany({
+    where: {
+      clerkId: user.id,
+      isPaid: false,
+    },
+  });
+  const order = await prisma.order.create({
     data: {
       clerkId: user.id,
       products: cart.numItemsInCart,
@@ -22,13 +32,14 @@ export const createOrder = async () => {
       email: user.emailAddresses[0].emailAddress,
     },
   });
+  orderId = order.id;
   await prisma.cart.delete({
     where: {
       id: cart.id,
     },
   });
 
-  redirect("/orders");
+  redirect(`/checkout?orderId=${orderId}&cartId=${cartId}`);
 };
 
 export const fetchUserOrders = async () => {
