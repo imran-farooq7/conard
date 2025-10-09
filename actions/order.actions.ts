@@ -16,12 +16,12 @@ export const createOrder = async () => {
 
   const cart = await fetchOrCreateCart(user.id, true);
   cartId = cart.id;
-  await prisma.order.deleteMany({
-    where: {
-      clerkId: user.id,
-      isPaid: false,
-    },
-  });
+  //   await prisma.order.deleteMany({
+  //     where: {
+  //       clerkId: user.id,
+  //       isPaid: false,
+  //     },
+  //   });
   const order = await prisma.order.create({
     data: {
       clerkId: user.id,
