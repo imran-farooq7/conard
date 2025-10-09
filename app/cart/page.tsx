@@ -11,6 +11,7 @@ import Link from "next/link";
 import Image from "next/image";
 import RemoveItemBtn from "@/components/remove-item-btn";
 import { QuantityUpdateForm } from "@/components/quantity-update-btn";
+import PlaceOrderBtn from "@/components/place-order-btn";
 
 export default async function CartPage() {
   const { isAuthenticated, userId } = await auth();
@@ -122,10 +123,7 @@ export default async function CartPage() {
                 </div>
               </div>
 
-              <Button className="w-full" size="lg">
-                Proceed to Checkout
-              </Button>
-
+              <PlaceOrderBtn />
               <Button variant="outline" className="w-full" asChild>
                 <Link href="/products">Continue Shopping</Link>
               </Button>

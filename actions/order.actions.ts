@@ -10,32 +10,27 @@ export const createOrder = async () => {
   if (!user) {
     redirect("/");
   }
-  try {
-    const cart = await fetchOrCreateCart(user.id, true);
-    await prisma.order.create({
-      data: {
-        clerkId: user.id,
-        products: cart.numItemsInCart,
-        orderTotal: cart.cartTotal,
-        tax: cart.tax,
-        shipping: cart.shipping,
-        email: user.emailAddresses[0].emailAddress,
-      },
-    });
-    await prisma.cart.delete({
-      where: {
-        id: cart.id,
-      },
-    });
 
-    redirect("/orders");
-  } catch (error) {
-    console.log(error);
-    return {
-      message: "failed to create order",
-    };
-  }
+  const cart = await fetchOrCreateCart(user.id, true);
+  await prisma.order.create({
+    data: {
+      clerkId: user.id,
+      products: cart.numItemsInCart,
+      orderTotal: cart.cartTotal,
+      tax: cart.tax,
+      shipping: cart.shipping,
+      email: user.emailAddresses[0].emailAddress,
+    },
+  });
+  await prisma.cart.delete({
+    where: {
+      id: cart.id,
+    },
+  });
+
+  redirect("/orders");
 };
+
 export const fetchUserOrders = async () => {
   const { userId } = await auth();
   if (!userId) {
@@ -55,7 +50,7 @@ export const fetchUserOrders = async () => {
 };
 export const fetchAdminOrders = async () => {
   const { userId } = await auth();
-  if (userId !== process.env.NEXT_PUBLIC_ADMIN_USER) {
+  if (userId !== process.env.NEXT_PUBLIC_ADMIN_USER_ID) {
     redirect("/");
   }
   const orders = await prisma.order.findMany({
