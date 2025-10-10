@@ -7,14 +7,15 @@ export const POST = async (req: NextRequest) => {
   const headers = new Headers(req.headers);
   const origin = headers.get("origin");
   const { cartId, orderId } = await req.json();
+  console.log(cartId, "from url");
   const order = await prisma.order.findFirst({
     where: {
-      id: orderId,
+      id: Number(orderId),
     },
   });
-  const cart = await prisma.cart.findFirst({
+  const cart = await prisma.cart.findUnique({
     where: {
-      id: cartId,
+      id: Number(cartId),
     },
     include: {
       cartItems: {

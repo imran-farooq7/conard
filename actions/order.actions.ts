@@ -33,11 +33,11 @@ export const createOrder = async () => {
     },
   });
   orderId = order.id;
-  await prisma.cart.delete({
-    where: {
-      id: cart.id,
-    },
-  });
+  //   await prisma.cart.delete({
+  //     where: {
+  //       id: cart.id,
+  //     },
+  //   });
 
   redirect(`/checkout?orderId=${orderId}&cartId=${cartId}`);
 };

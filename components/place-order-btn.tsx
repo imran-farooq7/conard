@@ -20,7 +20,7 @@ const PlaceOrderBtn = () => {
       size="lg"
       disabled={isPending}
     >
-      {isPending ? <Loader className="animate-spin" /> : "Place order"}
+      {isPending ? <Loader className="animate-spin" /> : "Checkout"}
     </Button>
   );
 };
